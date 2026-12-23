@@ -295,7 +295,7 @@ function App() {
 
   const studentPhoto = telegramUser?.photo_url || "";
 
-  const studentUsername = telegramUser?.username
+    const studentUsername = telegramUser?.username
     ? `@${telegramUser.username}`
     : "Участник RUSSIUM";
   const [tab, setTab] = useState("home");
@@ -308,7 +308,16 @@ function App() {
   const [xp, setXp] = useState(() => Number(localStorage.getItem("russium_xp") || 0));
   const [completed, setCompleted] = useState(() => JSON.parse(localStorage.getItem("russium_completed") || "[]"));
   const [unlocked, setUnlocked] = useState(() => JSON.parse(localStorage.getItem("russium_unlocked") || "[]"));
+  const studentRank =
+    xp >= 1000 ? "👑 Легенда RUSSIUM" :
+    xp >= 500 ? "💎 Мастер знаний" :
+    xp >= 200 ? "🥇 Эксперт" :
+    xp >= 100 ? "🥈 Исследователь" :
+    "🌱 Новичок";
 
+  const studentLevel = Math.floor(xp / 100) + 1;
+  const nextLevelXP = studentLevel * 100;
+  const progressPercent = xp % 100;
   useEffect(() => {
     localStorage.setItem("russium_xp", String(xp));
     localStorage.setItem("russium_completed", JSON.stringify(completed));
@@ -481,6 +490,30 @@ function App() {
     background:"rgba(255,255,255,.12)"
   }}>
     ⭐ {xp} XP
+    <div style={{marginTop:10,fontWeight:700}}>
+  {studentRank}
+</div>
+
+<div style={{marginTop:8}}>
+  Уровень ученика: {studentLevel}
+</div>
+
+<div style={{
+  height:8,
+  background:"rgba(255,255,255,.2)",
+  borderRadius:10,
+  marginTop:8,
+  overflow:"hidden"
+}}>
+  <div style={{
+    width:`${progressPercent}%`,
+    height:"100%",
+    background:"#ffd76a",
+    borderRadius:10
+  }} />
+</div>
+
+<small>До следующего уровня: {nextLevelXP - xp} XP</small>
     <div style={{fontSize:13, marginTop:5}}>
       Пройдено уровней: {completed.length}
     </div>
