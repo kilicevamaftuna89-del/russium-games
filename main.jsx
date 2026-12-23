@@ -79,7 +79,7 @@ const games = [
           ["Выбери правильный вариант.", ["Бесшумный", "Безшумный", "Бесзумный", "Беззумный"], 0, "Бесшумный-Перед глухим согласным пишется С."],
           ["В каком слове пишется приставка ПРИ-?", ["Пр..морский", "Пр..красный", "Пр..увеличить", "Пр..ступить закон"], 0, "Приморский — близость к морю."],
           ["Выбери правильное написание.", ["Расписать", "Разписать", "Рассписать", "Раззписать"], 0, "Перед глухим П пишется С."],
-          ["В каком слове пишется НН?", ["Кожаный", "Серебряный", "Деревянный", "Юный"], 2, "Деревянный — исключение."]
+          ["В каком слове пишется НН?", ["Кожа.ый", "Серебря.ый", "Деревя.ый", "Ю.ый"], 2, "Деревянный — исключение."]
         ]
       },
       {
@@ -289,9 +289,18 @@ const games = [
 function App() {
     const telegramUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
 
-  const studentName = telegramUser
-    ? [telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(" ")
-    : "Ученик RUSSIUM";
+  const [studentName, setStudentName] = useState(
+  localStorage.getItem("russium_student_name") || ""
+);
+
+const [nameInput, setNameInput] = useState(studentName);
+
+const saveStudentName = () => {
+  const name = nameInput.trim();
+  if (!name) return;
+  localStorage.setItem("russium_student_name", name);
+  setStudentName(name);
+};
 
   const studentPhoto = telegramUser?.photo_url || "";
 
@@ -544,6 +553,31 @@ function App() {
       Пройдено уровней: {completed.length}
     </div>
   </div>
+            <div style={{marginTop:18, padding:15, borderRadius:14, background:"rgba(255,255,255,.07)"}}>
+  <h3>👤 Имя ученика</h3>
+  <input
+    value={nameInput}
+    onChange={(e) => setNameInput(e.target.value)}
+    placeholder="Введите своё имя"
+    style={{
+      width:"100%",
+      padding:12,
+      borderRadius:10,
+      marginTop:10,
+      background:"#fff",
+      color:"#222",
+      border:"none",
+      boxSizing:"border-box"
+    }}
+  />
+  <button
+    onClick={saveStudentName}
+    style={{marginTop:10, padding:10, borderRadius:10}}
+  >
+    Сохранить имя
+  </button>
+  {studentName && <p>Привет, {studentName}!</p>}
+</div>
             <div style={{marginTop:18}}>
   <h3>🏆 Мои достижения</h3>
   <div style={{
