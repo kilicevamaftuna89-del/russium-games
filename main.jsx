@@ -318,6 +318,32 @@ function App() {
   const studentLevel = Math.floor(xp / 100) + 1;
   const nextLevelXP = studentLevel * 100;
   const progressPercent = xp % 100;
+    const achievements = [
+    {
+      name: "Первый шаг",
+      icon: "🥉",
+      description: "Пройди первый уровень",
+      earned: completed.length >= 1
+    },
+    {
+      name: "Знаток грамматики",
+      icon: "📚",
+      description: "Пройди 10 уровней",
+      earned: completed.length >= 10
+    },
+    {
+      name: "Мастер знаний",
+      icon: "🔥",
+      description: "Набери 500 XP",
+      earned: xp >= 500
+    },
+    {
+      name: "Легенда RUSSIUM",
+      icon: "👑",
+      description: "Набери 1000 XP",
+      earned: xp >= 1000
+    }
+  ];
   useEffect(() => {
     localStorage.setItem("russium_xp", String(xp));
     localStorage.setItem("russium_completed", JSON.stringify(completed));
@@ -518,6 +544,35 @@ function App() {
       Пройдено уровней: {completed.length}
     </div>
   </div>
+            <div style={{marginTop:18}}>
+  <h3>🏆 Мои достижения</h3>
+  <div style={{
+    display:"grid",
+    gridTemplateColumns:"1fr 1fr",
+    gap:10
+  }}>
+    {achievements.map((item, index) => (
+      <div key={index} style={{
+        padding:12,
+        borderRadius:12,
+        background:item.earned
+          ? "rgba(255,215,106,.2)"
+          : "rgba(255,255,255,.07)",
+        border:"1px solid rgba(255,255,255,.15)",
+        opacity:item.earned ? 1 : .5
+      }}>
+        <div style={{fontSize:25}}>{item.icon}</div>
+        <b>{item.name}</b>
+        <div style={{fontSize:12, marginTop:5}}>
+          {item.description}
+        </div>
+        <div style={{fontSize:11, marginTop:5}}>
+          {item.earned ? "✓ Получено" : "🔒 Не открыто"}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
 </div>
           <div style={cardStyle}>
             <h2>Добро пожаловать в RUSSIUM Universe! 🌌</h2>
