@@ -309,6 +309,19 @@ const saveStudentName = () => {
     : "Участник RUSSIUM";
   const [tab, setTab] = useState("home");
   const [gameId, setGameId] = useState(null);
+  const [leaderboard, setLeaderboard] = useState([]);
+
+useEffect(() => {
+  const loadLeaderboard = async () => {
+    const { data, error } = await supabase.rpc("get_leaderboard");
+
+    if (!error && data) {
+      setLeaderboard(data);
+    }
+  };
+
+  loadLeaderboard();
+}, []);
   const [levelIndex, setLevelIndex] = useState(0);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState(null);
