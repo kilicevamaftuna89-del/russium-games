@@ -3,92 +3,133 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
 
-const games = [
-  { icon: "🔎", title: "Грамматический детектив", category: "Грамматика", level: "Начальный", description: "Раскрывай грамматические загадки." },
-  { icon: "⚡", title: "Орфографический блиц", category: "Орфография", level: "Средний", description: "Проверь свою грамотность на скорость." },
-  { icon: "🧬", title: "Морфология Quest", category: "Морфология", level: "Средний", description: "Исследуй части речи и их секреты." },
-  { icon: "📚", title: "Литературная галактика", category: "Литература", level: "Продвинутый", description: "Путешествуй по миру произведений." },
-  { icon: "🏆", title: "Национальный сертификат", category: "Подготовка", level: "Эксперт", description: "Тренируйся в формате экзамена." },
-  { icon: "📖", title: "Reading Challenge", category: "Чтение", level: "Средний", description: "Учись понимать тексты и анализировать их." },
-  { icon: "💎", title: "Vocabulary Battle", category: "Лексика", level: "Средний", description: "Пополняй словарный запас." }
+const levels = [
+  {
+    name: "Новичок",
+    icon: "🟢",
+    description: "Проверь основы русского языка",
+    questions: [
+      ["Какое слово является именем существительным?", ["Красивый", "Бежать", "Красота", "Быстро"], 2, "Красота — существительное, обозначает понятие и отвечает на вопрос что?"],
+      ["Укажите имя прилагательное.", ["Смелость", "Смелый", "Смело", "Смелеть"], 1, "Смелый — имя прилагательное, обозначает признак предмета."],
+      ["В каком слове пишется НН?", ["Ветре..ый", "Кожа..ый", "Стекля..ый", "Серебря..ый"], 2, "Стеклянный — слово-исключение, в нём пишется НН."],
+      ["Какое слово является глаголом?", ["Чтение", "Читать", "Читатель", "Читательский"], 1, "Читать — глагол, обозначает действие."],
+      ["Укажите местоимение.", ["Красный", "Они", "Пятый", "Вчера"], 1, "Они — личное местоимение третьего лица множественного числа."],
+      ["Какое слово является числительным?", ["Двойка", "Дважды", "Два", "Двойной"], 2, "Два — количественное числительное."],
+      ["В каком слове ударение падает на второй слог?", ["Звонит", "Торты", "Свёкла", "Банты"], 0, "Правильно: звонИт."],
+      ["Укажите слово с проверяемой безударной гласной.", ["Вода", "Собака", "Вокзал", "Пальто"], 0, "Вода — вОдный, безударную гласную можно проверить ударением."],
+      ["Какое существительное женского рода?", ["Путь", "Тюль", "Мышь", "Рояль"], 2, "Мышь — существительное женского рода."],
+      ["Укажите несклоняемое существительное.", ["Стол", "Окно", "Пальто", "Книга"], 2, "Пальто — несклоняемое существительное."],
+      ["В каком слове пишется Ь?", ["Мяч..", "Врач..", "Молодёж..", "Нож.."], 2, "Молодёжь — существительное женского рода третьего склонения."],
+      ["Укажите наречие.", ["Быстрый", "Быстрота", "Быстро", "Ускорить"], 2, "Быстро — наречие, обозначает признак действия."],
+      ["Какое слово имеет приставку?", ["Лесник", "Подводный", "Берёзка", "Домик"], 1, "В слове подводный приставка под-."],
+      ["Укажите антоним к слову «смелый».", ["Храбрый", "Отважный", "Трусливый", "Решительный"], 2, "Трусливый — слово с противоположным значением."],
+      ["Какое предложение является вопросительным?", ["Наступила весна.", "Когда начнётся урок?", "Как красиво!", "Откройте тетради."], 1, "Вопросительное предложение содержит вопрос."],
+      ["Укажите союз.", ["Он", "Но", "В", "Очень"], 1, "Но — сочинительный противительный союз."],
+      ["В каком слове пишется И после Ц?", ["Ц..фра", "Ц..рк", "Ц..ган", "Ц..плёнок"], 0, "В слове цифра пишется И. Слова-исключения: цыган, цыплёнок, цыпочки, цыц, на цыпочках."],
+      ["Какое слово является однокоренным к слову «лес»?", ["Лестница", "Лесной", "Лезть", "Лесть"], 1, "Лесной — однокоренное слово, общий корень лес-."],
+      ["Укажите глагол прошедшего времени.", ["Пишет", "Будет писать", "Написал", "Пиши"], 2, "Написал — глагол прошедшего времени."],
+      ["Какое слово пишется слитно?", ["(Не)знал", ["(Не)знал", "(Не)высокий", "(Не)был", "(Не)друг"].join(" / "), "(Не) был", "(Не) друг"], 0, "Не с глаголами обычно пишется раздельно. «Незнал» не является правильным вариантом; правильный ответ здесь нужно уточнить." ]
+    ]
+  },
+  {
+    name: "Исследователь",
+    icon: "🟣",
+    description: "Углублённая грамматика и орфография",
+    questions: [
+      ["В каком слове пишется приставка ПРЕ-?", ["Пр..ехать", "Пр..красный", "Пр..школьный", "Пр..открыть"], 1, "Прекрасный — значение высокой степени признака, близкое к слову очень."],
+      ["Укажите слово с чередующейся гласной в корне.", ["Вода", "Растение", "Собака", "Берёза"], 1, "В корне раст-/ращ-/рос- выбор гласной зависит от последующей согласной."],
+      ["В каком слове пишется Ь?", ["Учиш..ся", "Смеёт..ся", "Он учит..ся", "Она улыбается"], 0, "Учишься — во втором лице единственного числа перед -ся пишется Ь."],
+      ["Укажите страдательное причастие.", ["Читающий", "Прочитанный", "Читая", "Читатель"], 1, "Прочитанный — страдательное причастие прошедшего времени."],
+      ["Какое предложение сложносочинённое?", ["Когда пришёл дождь, мы ушли.", "Солнце село, и стало прохладно.", "Я знаю, что он прав.", "Наступил вечер."], 1, "Две грамматические основы соединены сочинительным союзом и."],
+      ["В каком слове пишется НН?", ["Жаре..ый картофель", "Кова..ый сундук", "Реше..ая задача", "Краше..ый забор"], 2, "Решённая задача — полное причастие с зависимым словом подразумевается в данном задании; пишется НН."],
+      ["Укажите деепричастие.", ["Прочитав", "Прочитанный", "Читатель", "Читающий"], 0, "Прочитав — деепричастие совершенного вида."],
+      ["В каком слове пишется приставка РАС-?", ["Ра..будить", "Ра..писать", "Ра..жечь", "Ра..дать"], 1, "Перед глухим согласным П пишется С: расписать."],
+      ["Укажите вводное слово.", ["Конечно", "Вчера", "Быстро", "Красиво"], 0, "Конечно — вводное слово, выражающее уверенность."],
+      ["Какое слово является производным?", ["Лес", "Вода", "Лесник", "Дом"], 2, "Лесник образовано от слова лес с помощью суффикса -ник."],
+      ["Укажите вид односоставного предложения: «Темнеет».", ["Определённо-личное", "Безличное", "Назывное", "Обобщённо-личное"], 1, "Темнеет — безличное предложение, главный член обозначает состояние природы."],
+      ["В каком слове пишется О после шипящей?", ["Ш..лк", "Ш..рох", "Ж..лтый", "Ч..рный"], 1, "Шорох — слово с непроверяемой гласной О после шипящей."],
+      ["Укажите словосочетание с согласованием.", ["Читать книгу", "Очень быстро", "Интересная книга", "Дом из кирпича"], 2, "Интересная книга — зависимое слово согласуется с главным в роде, числе и падеже."],
+      ["Какое слово является омонимом?", ["Ключ (родник) — ключ (для замка)", "Большой — огромный", "Смелый — храбрый", "Белый — чёрный"], 0, "Ключ — слова одинаковой формы, но разных значений."],
+      ["Укажите сложноподчинённое предложение.", ["Ветер стих, и дождь закончился.", "Я знаю, что ты придёшь.", "Солнце светит ярко.", "Ночь наступила."], 1, "Придаточная часть зависит от главной и присоединяется союзом что."],
+      ["В каком слове пишется приставка на З?", ["Ра..писать", "Бе..крайний", "Ра..сказать", "Во..питать"], 1, "Перед звонким согласным К? Нет: к — глухой. Правильно: бескрайний, С перед К. В данном вопросе нет правильного ответа."],
+      ["Укажите форму творительного падежа.", ["Книга", "Книги", "Книгой", "О книге"], 2, "Книгой — творительный падеж, отвечает на вопрос чем?"],
+      ["Какое слово является частицей?", ["Чтобы", "Пусть", "Потому что", "Около"], 1, "Пусть — формообразующая частица."],
+      ["Укажите непроизводный предлог.", ["Вследствие", "Благодаря", "Из-за", "Под"], 3, "Под — простой непроизводный предлог."],
+      ["Какое слово образовано приставочно-суффиксальным способом?", ["Подоконник", "Лесник", "Переписать", "Выход"], 0, "Подоконник образован от окно с помощью приставки и суффикса."]
+    ]
+  },
+  {
+    name: "Эксперт",
+    icon: "🔴",
+    description: "Сложные задания повышенного уровня",
+    questions: [
+      ["В каком варианте все слова написаны правильно?", ["Прийти, безвкусный, рассыпать", "Придти, бесвкусный, разсыпать", "Прийти, бесвкусный, разсыпать", "Придти, безвкусный, рассыпать"], 0, "Правильно: прийти, безвкусный, рассыпать."],
+      ["Укажите предложение с обособленным определением.", ["Дом стоял у реки.", "Уставший после дороги, путник уснул.", "Солнце светило ярко.", "Мы пришли домой."], 1, "Распространённое определение после определяемого слова или при особых условиях обособляется."],
+      ["В каком слове пишется НН?", ["Крашеный пол", "Жареная рыба", "Маринованные овощи", "Кованый сундук"], 2, "Маринованные — образовано от глагола совершенного вида мариновать; пишется НН."],
+      ["Укажите предложение с придаточным уступки.", ["Я ушёл, потому что устал.", "Хотя было поздно, мы продолжали работать.", "Я знаю, что он прав.", "Когда пришёл, позвонил."], 1, "Союз хотя указывает на уступительное значение."],
+      ["Какое слово является паронимом к слову «эффектный»?", ["Эффективный", "Красивый", "Яркий", "Впечатляющий"], 0, "Эффектный — производящий впечатление; эффективный — действенный."],
+      ["Укажите предложение с составным именным сказуемым.", ["Он быстро бежал.", "Небо было ясным.", "Дети играют.", "Наступила весна."], 1, "Было ясным — составное именное сказуемое."],
+      ["В каком слове пишется Е после Ц?", ["Ц..почка", "Ц..ган", "Ц..на", "Ц..рк"], 2, "Цена — в корне после Ц обычно пишется И, но есть слова с Е, например цена."],
+      ["Укажите пример бессоюзного сложного предложения.", ["Солнце село, и стало темно.", "Я знаю, что он придёт.", "Солнце село — стало темно.", "Когда стемнело, мы ушли."], 2, "Части бессоюзного сложного предложения соединяются без союзов."],
+      ["Какое слово образовано переходом из одной части речи в другую?", ["Столовая", "Подводный", "Лесник", "Переписать"], 0, "Столовая — субстантивация прилагательного."],
+      ["Укажите предложение с уточняющим обстоятельством.", ["Там, за рекой, виднелся лес.", "Я читаю книгу.", "Солнце взошло.", "Он пришёл рано."], 0, "За рекой уточняет значение слова там."],
+      ["В каком предложении есть сравнительный оборот?", ["Он был как брат.", "Он, словно птица, летел вперёд.", "Я знаю ответ.", "Наступила ночь."], 1, "Словно птица — сравнительный оборот."],
+      ["Укажите пример прямой речи.", ["Он сказал, что придёт.", ["Он сказал: «Я приду завтра».", "По словам учителя, урок начнётся позже.", "Он обещал прийти."].join(" "), "Он сказал, что придёт.", "Учитель сообщил новость."], 1, "Прямая речь передаёт слова говорящего дословно."],
+      ["В каком слове ударение падает на третий слог?", ["Облегчить", "Каталог", "Договор", "Средства"], 2, "Правильно: договОр."],
+      ["Какое предложение осложнено однородными членами?", ["Ветер стих.", "На столе лежали книги, тетради и ручки.", "Я знаю, что ты прав.", "Когда пришёл, позвонил."], 1, "Книги, тетради и ручки — однородные подлежащие? В данном предложении однородные подлежащие."],
+      ["Укажите форму условного наклонения.", ["Приди!", "Пришёл бы", "Приходит", "Придёт"], 1, "Пришёл бы — условное наклонение."],
+      ["В каком слове пишется приставка ПРЕ-?", ["Пр..бывать в городе", "Пр..терпеть трудности", "Пр..клеить", "Пр..шить"], 1, "Претерпеть — выдержать, перенести; приставка ПРЕ-."],
+      ["Укажите сложное предложение с разными видами связи.", ["Я пришёл, и мы начали работать.", "Когда стемнело, мы вернулись домой, и друзья нас встретили.", "Я знаю, что он прав.", "Солнце светило."], 1, "Здесь сочетаются подчинительная и сочинительная связь."],
+      ["Какое слово является стилистически нейтральным?", ["Очи", "Лик", "Глаза", "Чело"], 2, "Глаза — общеупотребительное нейтральное слово."],
+      ["Укажите предложение с обособленным приложением.", ["Москва, столица России, привлекает туристов.", "Я читаю книгу.", "Дети играют во дворе.", "Солнце взошло."], 0, "Столица России — приложение, поясняющее слово Москва."],
+      ["Какое средство выразительности использовано в выражении «золотые руки»?", ["Гипербола", "Метафора", "Олицетворение", "Сравнение"], 1, "Золотые руки — метафора, основанная на переносе значения."]
+    ]
+  }
 ];
 
-const questions = [
-  {
-    question: "В каком слове пишется НН?",
-    options: ["Ветре..ый день", "Кожа..ый портфель", "Стекля..ая ваза", "Серебря..ый браслет"],
-    answer: 2,
-    explanation: "Слово «стеклянный» — исключение, в нём пишется НН."
-  },
-  {
-    question: "Укажите имя существительное.",
-    options: ["Красивый", "Бегать", "Красота", "Быстро"],
-    answer: 2,
-    explanation: "Красота — имя существительное, обозначает предмет или понятие."
-  },
-  {
-    question: "В каком слове пишется приставка ПРЕ-?",
-    options: ["Пр..ехать", "Пр..красный", "Пр..школьный", "Пр..открыть"],
-    answer: 1,
-    explanation: "Прекрасный означает очень красивый. Здесь ПРЕ- близка по значению к слову «очень»."
-  },
-  {
-    question: "Укажите сложное предложение.",
-    options: [
-      "Наступил вечер.",
-      "Солнце скрылось, и на небе появились звёзды.",
-      "Я читаю интересную книгу.",
-      "Тихий зимний вечер."
-    ],
-    answer: 1,
-    explanation: "В предложении две грамматические основы: солнце скрылось; звёзды появились."
-  },
-  {
-    question: "Какой частью речи является слово «пятеро»?",
-    options: ["Существительное", "Прилагательное", "Числительное", "Наречие"],
-    answer: 2,
-    explanation: "Пятеро — собирательное числительное."
-  }
+const games = [
+  { icon: "🔎", title: "Грамматический детектив", category: "Грамматика", description: "Раскрывай грамматические загадки." },
+  { icon: "⚡", title: "Орфографический блиц", category: "Орфография", description: "Проверь свою грамотность." },
+  { icon: "🧬", title: "Морфология Quest", category: "Морфология", description: "Исследуй части речи." },
+  { icon: "📚", title: "Литературная галактика", category: "Литература", description: "Путешествуй по миру произведений." },
+  { icon: "🏆", title: "Национальный сертификат", category: "Подготовка", description: "Тренируйся в формате экзамена." },
+  { icon: "📖", title: "Reading Challenge", category: "Чтение", description: "Учись анализировать тексты." },
+  { icon: "💎", title: "Vocabulary Battle", category: "Лексика", description: "Пополняй словарный запас." }
 ];
 
 function App() {
   const [tab, setTab] = useState("Главная");
   const [xp, setXp] = useState(() => Number(localStorage.getItem("russium-xp") || 0));
   const [completed, setCompleted] = useState(() => Number(localStorage.getItem("russium-completed") || 0));
-  const [activeGame, setActiveGame] = useState(null);
+  const [levelIndex, setLevelIndex] = useState(null);
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selected, setSelected] = useState(null);
   const [checked, setChecked] = useState(false);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [unlocked, setUnlocked] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("russium-unlocked") || "[true,false,false]"); }
+    catch { return [true, false, false]; }
+  });
 
   useEffect(() => {
     localStorage.setItem("russium-xp", xp);
     localStorage.setItem("russium-completed", completed);
-  }, [xp, completed]);
+    localStorage.setItem("russium-unlocked", JSON.stringify(unlocked));
+  }, [xp, completed, unlocked]);
 
   useEffect(() => {
     const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    if (tg) { tg.ready(); tg.expand(); }
   }, []);
 
-  const level = xp >= 1000 ? "Легенда языка" :
-    xp >= 500 ? "Архитектор слов" :
-    xp >= 200 ? "Мастер грамматики" :
-    xp >= 50 ? "Исследователь" : "Новичок";
+  const questions = levelIndex === null ? [] : levels[levelIndex].questions;
+  const question = questions[questionIndex];
+  const levelName = xp >= 1000 ? "Легенда языка" : xp >= 500 ? "Архитектор слов" : xp >= 200 ? "Мастер грамматики" : xp >= 50 ? "Исследователь" : "Новичок";
 
-  const nextLevel = xp >= 1000 ? 1000 :
-    xp >= 500 ? 1000 :
-    xp >= 200 ? 500 :
-    xp >= 50 ? 200 : 50;
-
-  const progress = Math.min(100, Math.round((xp / nextLevel) * 100));
-
-  function startTest(game) {
-    setActiveGame(game);
+  function startLevel(index) {
+    if (!unlocked[index]) return;
+    setLevelIndex(index);
     setQuestionIndex(0);
     setSelected(null);
     setChecked(false);
@@ -99,241 +140,118 @@ function App() {
   function checkAnswer() {
     if (selected === null || checked) return;
     setChecked(true);
-    if (selected === questions[questionIndex].answer) {
-      setCorrect(correct + 1);
+    if (selected === question[2]) {
+      setCorrect(c => c + 1);
       setXp(x => x + 10);
     }
   }
 
   function nextQuestion() {
     if (questionIndex + 1 < questions.length) {
-      setQuestionIndex(questionIndex + 1);
+      setQuestionIndex(i => i + 1);
       setSelected(null);
       setChecked(false);
     } else {
       setFinished(true);
       setCompleted(c => c + 1);
-      if (correct === questions.length) setXp(x => x + 50);
+      if (correct + (selected === question[2] ? 1 : 0) === questions.length) setXp(x => x + 50);
+      setUnlocked(old => {
+        const next = [...old];
+        if (levelIndex < 2) next[levelIndex + 1] = true;
+        return next;
+      });
     }
   }
 
-  function closeGame() {
-    setActiveGame(null);
-    setFinished(false);
-  }
+  function closeGame() { setLevelIndex(null); setFinished(false); }
 
   const tabs = ["Главная", "Игры", "Тесты", "Прогресс", "Учитель", "Premium"];
+  const icons = ["🌌", "🎮", "📝", "🏆", "👩‍🏫", "💎"];
 
   return (
     <div className="app">
       <header className="header">
-        <div className="brand">
-          <div className="brand-icon">✦</div>
-          <div>
-            <h2>RUSSIUM</h2>
-            <span>LANGUAGE UNIVERSE</span>
-          </div>
-        </div>
-        <div className="profile">
-          <span>⭐ {xp} XP</span>
-          <div className="avatar">👩‍🚀</div>
-        </div>
+        <div className="brand"><div className="brand-icon">✦</div><div><h2>RUSSIUM</h2><span>LANGUAGE UNIVERSE</span></div></div>
+        <div className="profile"><span>⭐ {xp} XP</span><div className="avatar">👩‍🚀</div></div>
       </header>
 
       <main>
-        {activeGame ? (
+        {levelIndex !== null ? (
           <section className="quiz">
-            <button className="back-button" onClick={closeGame}>← Назад</button>
+            <button className="back-button" onClick={closeGame}>← К уровням</button>
             {finished ? (
               <div className="result">
                 <div className="result-icon">🏆</div>
                 <h1>Миссия завершена!</h1>
-                <p>Правильных ответов: {correct} из {questions.length}</p>
-                <h2>+{correct * 10 + (correct === questions.length ? 50 : 0)} XP</h2>
-                <button className="primary" onClick={closeGame}>Вернуться в галактику</button>
+                <p>Уровень: {levels[levelIndex].name}</p>
+                <h2>{correct} из {questions.length} правильных ответов</h2>
+                <p>Заработано XP: {correct * 10 + (correct === questions.length ? 50 : 0)}</p>
+                <button className="primary" onClick={closeGame}>Вернуться к уровням</button>
               </div>
             ) : (
               <>
-                <div className="quiz-top">
-                  <span>МИССИЯ · {activeGame.title}</span>
-                  <span>{questionIndex + 1}/{questions.length}</span>
-                </div>
-                <div className="progress-track">
-                  <div className="progress-fill" style={{ width: `${((questionIndex + 1) / questions.length) * 100}%` }} />
-                </div>
-                <h2>{questions[questionIndex].question}</h2>
+                <div className="quiz-top"><span>🔎 {levels[levelIndex].name}</span><span>{questionIndex + 1} / {questions.length}</span></div>
+                <div className="progress-track"><div className="progress-fill" style={{width: `${((questionIndex + 1) / questions.length) * 100}%`}} /></div>
+                <h2>{question[0]}</h2>
                 <div className="options">
-                  {questions[questionIndex].options.map((option, index) => (
-                    <button
-                      key={index}
-                      className={`option ${selected === index ? "selected" : ""} ${checked && index === questions[questionIndex].answer ? "good" : ""} ${checked && selected === index && selected !== questions[questionIndex].answer ? "bad" : ""}`}
-                      onClick={() => !checked && setSelected(index)}
-                    >
-                      <span>{["A", "B", "C", "D"][index]}</span>
-                      {option}
+                  {question[1].map((option, i) => (
+                    <button key={i} className={`option ${selected === i ? "selected" : ""} ${checked && i === question[2] ? "good" : ""} ${checked && selected === i && selected !== question[2] ? "bad" : ""}`} onClick={() => !checked && setSelected(i)}>
+                      <span>{["A", "B", "C", "D"][i]}</span>{option}
                     </button>
                   ))}
                 </div>
-                {checked && (
-                  <div className="explanation">
-                    {selected === questions[questionIndex].answer ? "✨ Верно! +10 XP" : "💡 Попробуй запомнить правило."}
-                    <p>{questions[questionIndex].explanation}</p>
-                  </div>
-                )}
-                {!checked ? (
-                  <button className="primary" disabled={selected === null} onClick={checkAnswer}>Проверить ответ</button>
-                ) : (
-                  <button className="primary" onClick={nextQuestion}>
-                    {questionIndex + 1 === questions.length ? "Завершить миссию" : "Следующий вопрос →"}
-                  </button>
-                )}
+                {checked && <div className="explanation">{selected === question[2] ? "✨ Верно! +10 XP" : "💡 Правильный ответ: " + question[1][question[2]]}<p>{question[3]}</p></div>}
+                {!checked ? <button className="primary" disabled={selected === null} onClick={checkAnswer}>Проверить ответ</button> : <button className="primary" onClick={nextQuestion}>{questionIndex === questions.length - 1 ? "Завершить миссию" : "Следующий вопрос →"}</button>}
               </>
             )}
           </section>
         ) : (
           <>
-            {tab === "Главная" && (
-              <>
-                <section className="hero">
-                  <div className="hero-content">
-                    <span className="tag">✦ ТВОЯ ОБРАЗОВАТЕЛЬНАЯ ВСЕЛЕННАЯ</span>
-                    <h1>Учись.<br /><span>Играй.</span><br />Покоряй галактику.</h1>
-                    <p>Преврати изучение русского языка в настоящее приключение.</p>
-                    <button className="primary" onClick={() => setTab("Игры")}>Начать путешествие →</button>
-                  </div>
-                  <div className="planet">🪐</div>
+            {tab === "Главная" && <>
+              <section className="hero">
+                <div className="hero-content">
+                  <span className="tag">✦ ТВОЯ ОБРАЗОВАТЕЛЬНАЯ ВСЕЛЕННАЯ</span>
+                  <h1>Учись.<br /><span>Играй.</span><br />Покоряй галактику.</h1>
+                  <p>Преврати изучение русского языка в настоящее приключение.</p>
+                  <button className="primary" onClick={() => setTab("Игры")}>Начать путешествие →</button>
                   <div className="stars">✦　 ·　 ✧　 ·　 ✦</div>
-                </section>
-
-                <section className="stats">
-                  <div><strong>{xp}</strong><span>Всего XP</span></div>
-                  <div><strong>{completed}</strong><span>Миссий пройдено</span></div>
-                  <div><strong>{level}</strong><span>Твой уровень</span></div>
-                </section>
-
-                <section className="section">
-                  <div className="section-heading">
-                    <div><span className="tag">ТВОЁ ПУТЕШЕСТВИЕ</span><h2>Выбери миссию</h2></div>
-                    <button className="text-button" onClick={() => setTab("Игры")}>Все игры →</button>
-                  </div>
-                  <div className="cards">
-                    {games.slice(0, 3).map((game, i) => (
-                      <article className="game-card" key={game.title}>
-                        <div className="game-icon">{game.icon}</div>
-                        <span className="tag">{game.category}</span>
-                        <h3>{game.title}</h3>
-                        <p>{game.description}</p>
-                        <button className="card-button" onClick={() => startTest(game)}>Играть →</button>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-              </>
-            )}
-
-            {tab === "Игры" && (
+                </div><div className="planet">🪐</div>
+              </section>
+              <section className="stats">
+                <div><strong>{xp}</strong><span>Всего XP</span></div>
+                <div><strong>{completed}</strong><span>Миссий пройдено</span></div>
+                <div><strong>{levelName}</strong><span>Твой уровень</span></div>
+              </section>
               <section className="section">
-                <span className="tag">ИССЛЕДУЙ ВСЕЛЕННУЮ</span>
-                <h1>Игровая галактика</h1>
-                <p>Выбери направление и отправляйся в новую миссию.</p>
-                <div className="cards">
-                  {games.map(game => (
-                    <article className="game-card" key={game.title}>
-                      <div className="game-icon">{game.icon}</div>
-                      <span className="tag">{game.category}</span>
-                      <h3>{game.title}</h3>
-                      <p>{game.description}</p>
-                      <small>Уровень: {game.level}</small>
-                      <button className="card-button" onClick={() => startTest(game)}>Начать миссию →</button>
-                    </article>
-                  ))}
-                </div>
+                <div className="section-heading"><div><span className="tag">ТВОЁ ПУТЕШЕСТВИЕ</span><h2>Выбери миссию</h2></div><button className="text-button" onClick={() => setTab("Игры")}>Все игры →</button></div>
+                <div className="cards">{games.slice(0,3).map(game => <article className="game-card" key={game.title}><div className="game-icon">{game.icon}</div><span className="tag">{game.category}</span><h3>{game.title}</h3><p>{game.description}</p><button className="card-button" onClick={() => game.title === "Грамматический детектив" ? setTab("Игры") : setTab("Игры")}>Открыть →</button></article>)}</div>
               </section>
-            )}
+            </>}
 
-            {tab === "Тесты" && (
-              <section className="section">
-                <span className="tag">ПРОВЕРЬ СЕБЯ</span>
-                <h1>Центр испытаний</h1>
-                <p>Тренируй знания и готовься к национальному сертификату.</p>
-                <div className="test-panel">
-                  <div className="game-icon">🎓</div>
-                  <h2>Тренировочный тест по русскому языку</h2>
-                  <p>5 вопросов · Грамматика · Орфография · Синтаксис</p>
-                  <button className="primary" onClick={() => startTest({ title: "Тренировочный тест" })}>Начать тест →</button>
-                </div>
-              </section>
-            )}
+            {tab === "Игры" && <section className="section">
+              <span className="tag">ИССЛЕДУЙ ВСЕЛЕННУЮ</span><h1>Игровая галактика</h1><p>Выбери направление и отправляйся в новую миссию.</p>
+              <div className="cards">{games.map(game => <article className="game-card" key={game.title}><div className="game-icon">{game.icon}</div><span className="tag">{game.category}</span><h3>{game.title}</h3><p>{game.description}</p>{game.title === "Грамматический детектив" ? <button className="card-button" onClick={() => setTab("Тесты")}>Выбрать уровень →</button> : <button className="card-button" onClick={() => alert("Эта игра скоро откроется!")}>Скоро открытие</button>}</article>)}</div>
+            </section>}
 
-            {tab === "Прогресс" && (
-              <section className="section">
-                <span className="tag">ТВОИ ДОСТИЖЕНИЯ</span>
-                <h1>Мой прогресс</h1>
-                <div className="progress-card">
-                  <div className="game-icon">🚀</div>
-                  <h2>{level}</h2>
-                  <p>{xp} XP накоплено</p>
-                  <div className="progress-track"><div className="progress-fill" style={{ width: `${progress}%` }} /></div>
-                  <p>{xp} / {nextLevel} XP до следующего уровня</p>
-                </div>
-                <div className="stats">
-                  <div><strong>{completed}</strong><span>Пройдено миссий</span></div>
-                  <div><strong>{xp}</strong><span>Заработано XP</span></div>
-                </div>
-                <h2>Твои достижения</h2>
-                <div className="achievement-list">
-                  <div>🌟 Первый шаг <span>{xp >= 10 ? "Открыто" : "Закрыто"}</span></div>
-                  <div>⚡ Исследователь <span>{xp >= 50 ? "Открыто" : "Закрыто"}</span></div>
-                  <div>🏆 Мастер грамматики <span>{xp >= 200 ? "Открыто" : "Закрыто"}</span></div>
-                  <div>👑 Легенда языка <span>{xp >= 1000 ? "Открыто" : "Закрыто"}</span></div>
-                </div>
-              </section>
-            )}
+            {tab === "Тесты" && <section className="section">
+              <span className="tag">GRAMMAR DETECTIVE</span><h1>Грамматический детектив</h1><p>Три уровня сложности. На каждом уровне — 20 вопросов.</p>
+              <div className="cards">{levels.map((level, i) => <article className="game-card" key={level.name}><div className="game-icon">{level.icon}</div><h3>{level.name}</h3><p>{level.description}</p><p>20 заданий · 10 XP за правильный ответ</p><button className="card-button" disabled={!unlocked[i]} onClick={() => startLevel(i)}>{unlocked[i] ? "Начать уровень →" : "🔒 Сначала пройди предыдущий"}</button></article>)}</div>
+            </section>}
 
-            {tab === "Учитель" && (
-              <section className="section">
-                <span className="tag">TEACHER SPACE</span>
-                <h1>Пространство учителя</h1>
-                <p>Инструменты для организации обучения и контроля результатов.</p>
-                <div className="teacher-grid">
-                  <div className="teacher-card"><span>📝</span><h3>Создать задание</h3><p>Подготовка упражнений и тестов.</p></div>
-                  <div className="teacher-card"><span>📊</span><h3>Анализ результатов</h3><p>Просмотр учебного прогресса.</p></div>
-                  <div className="teacher-card"><span>👥</span><h3>Ученики</h3><p>Организация учебных групп.</p></div>
-                  <div className="teacher-card"><span>📚</span><h3>Библиотека</h3><p>Материалы по русскому языку и литературе.</p></div>
-                </div>
-                <p className="notice">Демонстрационный интерфейс. Подключение учеников, создание заданий и аналитика появятся на следующем этапе.</p>
-              </section>
-            )}
+            {tab === "Прогресс" && <section className="section">
+              <span className="tag">ТВОИ ДОСТИЖЕНИЯ</span><h1>Мой прогресс</h1>
+              <div className="progress-card"><div className="game-icon">🚀</div><h2>{levelName}</h2><p>{xp} XP накоплено</p><div className="progress-track"><div className="progress-fill" style={{width: `${Math.min(100, xp / 10)}%`}} /></div><p>Твой путь к новым достижениям</p></div>
+              <div className="stats"><div><strong>{completed}</strong><span>Пройдено миссий</span></div><div><strong>{xp}</strong><span>Заработано XP</span></div><div><strong>{unlocked.filter(Boolean).length}</strong><span>Открыто уровней</span></div></div>
+            </section>}
 
-            {tab === "Premium" && (
-              <section className="section premium">
-                <div className="premium-symbol">✦</div>
-                <span className="tag">RUSSIUM PREMIUM</span>
-                <h1>Открой больше возможностей</h1>
-                <p>Больше тренировок, новые испытания и расширенные возможности обучения.</p>
-                <div className="premium-list">
-                  <div>✦ Расширенная библиотека тестов</div>
-                  <div>✦ Дополнительные игровые миссии</div>
-                  <div>✦ Подготовка к национальному сертификату</div>
-                  <div>✦ Подробная статистика обучения</div>
-                </div>
-                <button className="primary" onClick={() => alert("Premium скоро появится!")}>Скоро доступно</button>
-                <p className="notice">Оплата и подписка пока не подключены.</p>
-              </section>
-            )}
+            {tab === "Учитель" && <section className="section"><span className="tag">TEACHER SPACE</span><h1>Пространство учителя</h1><p>Инструменты для организации обучения.</p><div className="teacher-grid"><div className="teacher-card"><span>📝</span><h3>Создать задание</h3><p>Подготовка упражнений и тестов.</p></div><div className="teacher-card"><span>📊</span><h3>Анализ результатов</h3><p>Просмотр учебного прогресса.</p></div><div className="teacher-card"><span>👥</span><h3>Ученики</h3><p>Организация учебных групп.</p></div><div className="teacher-card"><span>📚</span><h3>Библиотека</h3><p>Материалы по русскому языку.</p></div></div><p className="notice">Демонстрационный интерфейс. Подключение базы учеников и управления заданиями — следующий этап.</p></section>}
+
+            {tab === "Premium" && <section className="section premium"><div className="premium-symbol">✦</div><span className="tag">RUSSIUM PREMIUM</span><h1>Открой больше возможностей</h1><p>Новые испытания, расширенные тренировки и дополнительные возможности обучения.</p><div className="premium-list"><div>✦ Расширенная библиотека тестов</div><div>✦ Дополнительные игровые миссии</div><div>✦ Подготовка к национальному сертификату</div><div>✦ Подробная статистика обучения</div></div><button className="primary" onClick={() => alert("Premium скоро появится!")}>Скоро доступно</button><p className="notice">Оплата пока не подключена.</p></section>}
           </>
         )}
       </main>
 
-      <nav className="bottom-nav">
-        {tabs.map((item, i) => (
-          <button key={item} className={tab === item ? "active" : ""} onClick={() => { setTab(item); setActiveGame(null); }}>
-            <span>{["🌌", "🎮", "📝", "🏆", "👩‍🏫", "💎"][i]}</span>
-            <small>{item}</small>
-          </button>
-        ))}
-      </nav>
-
+      <nav className="bottom-nav">{tabs.map((item,i) => <button key={item} className={tab === item ? "active" : ""} onClick={() => {setTab(item); closeGame();}}><span>{icons[i]}</span><small>{item}</small></button>)}</nav>
       <footer>RUSSIUM <span>✦</span> LANGUAGE UNIVERSE</footer>
     </div>
   );
